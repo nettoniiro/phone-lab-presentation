@@ -1,0 +1,2065 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Коммерческое предложение — интернет-магазин электроники</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            foreground: "#0B1220",
+                            "muted-foreground": "#5B6472",
+                            background: "#FFFFFF",
+                            accent: {
+                                DEFAULT: "#38E8A8",
+                                ink: "#0B5E45",
+                                deep: "#064E3B",
+                                glow: "#5EF2BC",
+                                teal: "#0D9488",
+                            },
+                        },
+                        fontFamily: {
+                            sans: [
+                                "Inter",
+                                "ui-sans-serif",
+                                "system-ui",
+                                "-apple-system",
+                                "Segoe UI",
+                                "Roboto",
+                                "sans-serif",
+                            ],
+                        },
+                        maxWidth: {
+                            340: "85rem",
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/preline@latest/dist/preline.min.css"
+        />
+        <script
+            src="https://cdn.jsdelivr.net/npm/preline@latest/dist/preline.min.js"
+            defer
+        ></script>
+
+        <style>
+            html {
+                color: #0b1220;
+                background: #ffffff;
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                font-feature-settings: "cv11", "ss01";
+                text-rendering: optimizeLegibility;
+            }
+            ::selection {
+                background: rgba(56, 232, 168, 0.22);
+                color: #0b5e45;
+            }
+            .text-gradient {
+                background: linear-gradient(
+                    95deg,
+                    #064e3b 0%,
+                    #0d9488 55%,
+                    #38e8a8 100%
+                );
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .bg-gradient-accent {
+                background: linear-gradient(135deg, #0d9488 0%, #38e8a8 100%);
+            }
+            .bg-grid {
+                background-image:
+                    linear-gradient(
+                        to right,
+                        rgba(13, 148, 136, 0.06) 1px,
+                        transparent 1px
+                    ),
+                    linear-gradient(
+                        to bottom,
+                        rgba(13, 148, 136, 0.06) 1px,
+                        transparent 1px
+                    );
+                background-size: 28px 28px;
+            }
+            .shadow-soft {
+                box-shadow:
+                    0 1px 2px rgba(11, 18, 32, 0.04),
+                    0 8px 24px -12px rgba(11, 18, 32, 0.1);
+            }
+            .shadow-soft-lg {
+                box-shadow:
+                    0 4px 8px rgba(11, 18, 32, 0.05),
+                    0 24px 48px -16px rgba(11, 18, 32, 0.18);
+            }
+            .card-hover {
+                transition:
+                    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .card-hover:hover {
+                transform: translateY(-2px);
+                border-color: rgba(56, 232, 168, 0.45);
+            }
+            .apple-lava-card {
+                position: relative;
+                overflow: hidden;
+                background-color: #06182b;
+                background-image:
+                    linear-gradient(
+                        to right,
+                        rgba(255, 255, 255, 0.06) 1px,
+                        transparent 1px
+                    ),
+                    linear-gradient(
+                        to bottom,
+                        rgba(255, 255, 255, 0.06) 1px,
+                        transparent 1px
+                    ),
+                    radial-gradient(
+                        120% 100% at 15% 0%,
+                        #0d9488 0%,
+                        #0a2335 55%,
+                        #06182b 100%
+                    );
+                background-size:
+                    28px 28px,
+                    28px 28px,
+                    100% 100%;
+                isolation: isolate;
+            }
+            .apple-lava-card::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                box-shadow:
+                    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+                    inset 0 -1px 1px rgba(56, 232, 168, 0.25);
+                pointer-events: none;
+                z-index: 3;
+            }
+            #lava-canvas {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+                pointer-events: none;
+                mix-blend-mode: screen;
+                opacity: 0.92;
+            }
+            .apple-lava-scrim {
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                pointer-events: none;
+                background: radial-gradient(
+                    65% 60% at 50% 48%,
+                    rgba(6, 24, 43, 0.52) 0%,
+                    rgba(6, 24, 43, 0.15) 75%,
+                    transparent 100%
+                );
+            }
+
+            /* ============================================================
+               Mobile rhythm — Apple-style optical alignment.
+               Everything below only retunes phones / small tablets.
+               Desktop (>=1024px) is untouched.
+               ============================================================ */
+            @media (max-width: 640px) {
+                /* 1. Tighter, calmer section padding — 56px breathing room
+                      instead of the desktop 80px. Keeps the juicy feel
+                      without wasting a full screen of vertical air. */
+                section[id] {
+                    padding-top: 56px;
+                    padding-bottom: 56px;
+                }
+                /* Contact section keeps its bottom-only padding baseline. */
+                #contact {
+                    padding-top: 0;
+                    padding-bottom: 72px;
+                }
+
+                /* 2. Hero: kill the empty 96px of air above "Привет!".
+                      A confident 56px feels intentional, not lost. */
+                #hero > .max-w-340 {
+                    padding-top: 56px;
+                }
+
+                /* 3. Display headings: tighten line-height to ~1.12.
+                      Loose 1.5 line-height makes mobile titles look timid;
+                      Apple runs titles at 1.05–1.2. */
+                #hero h1,
+                #hero h2,
+                section[id] h2 {
+                    line-height: 1.12;
+                    letter-spacing: -0.01em;
+                }
+                /* Hero sub-headline gets a touch more size so it reads as
+                   the lead line, not a footnote. */
+                #hero h2 {
+                    font-size: 1.625rem; /* 26px */
+                    line-height: 1.15;
+                }
+
+                /* 4. Lead paragraphs: slightly looser line-height for
+                      readability on narrow columns. */
+                section[id] .max-w-3xl > p,
+                #hero .max-w-2xl > p {
+                    line-height: 1.6;
+                }
+
+                /* 5. Cards: unified 24px padding on phones, consistent
+                      across tool / for-client / problems / tech. */
+                .card-hover,
+                .rounded-3xl.border {
+                    padding: 24px;
+                }
+                /* Icon + title row optically aligned: 16px gap. */
+                .card-hover .flex.items-start,
+                .card-hover .flex.items-center,
+                .rounded-3xl .flex.items-start,
+                .rounded-3xl .flex.items-center {
+                    gap: 14px;
+                }
+
+                /* 6. Browser-mockup fade: on phones the screenshot is short,
+                      so the desktop 112px (h-28) fade eats half of it.
+                      Shrink to 64px and soften. */
+                #tool .relative.max-h-\[540px\] {
+                    max-height: none;
+                }
+                #tool .pointer-events-none.absolute.inset-x-0.bottom-0.h-28 {
+                    height: 64px;
+                }
+
+                /* 7. Tech stack image: drop the fixed 320px (h-80) box that
+                      letterboxes the logo. Let it size to its content. */
+                #tech img[src*="tech.png"] {
+                    height: auto;
+                    max-height: 240px;
+                    padding: 24px 16px;
+                }
+
+                /* 8. Contact CTA buttons: full-width stacked pills.
+                      Tailwind's `inline-flex` shrinks them to content width;
+                      override to flex + 100% so primary actions read
+                      edge-to-edge like Apple. */
+                #contact .mt-8 a {
+                    display: flex;
+                    width: 100%;
+                    justify-content: center;
+                }
+
+                /* 9. Pricing tariff cards: tighten the outer card padding on
+                      phones so the three tiers feel comparable when stacked.
+                      Only target the card root, not nested blocks. */
+                #pricing > div > .rounded-3xl,
+                #pricing .card-hover.rounded-3xl,
+                #pricing .rounded-3xl[class*="bg-gradient"] {
+                    padding: 24px;
+                }
+                #pricing .rounded-3xl > .flex.flex-col {
+                    padding: 24px;
+                }
+                /* Price number a hair smaller so "120 / 180 / 250" don't
+                      dominate a 390px screen. */
+                #pricing .text-4xl {
+                    font-size: 2rem;
+                    line-height: 1;
+                }
+
+                /* 10. Conditions footer: remove the forced <br> so the
+                       "2 проекта в месяц" line wraps naturally. */
+                #pricing br {
+                    display: none;
+                }
+
+                /* 11. Lava contact card: less vertical padding on phones
+                       so the headline isn't marooned. */
+                .apple-lava-card {
+                    padding: 40px 24px;
+                }
+                .apple-lava-card h2 {
+                    font-size: 1.625rem;
+                    line-height: 1.18;
+                }
+
+                /* 12. The brands+contacts side-by-side pair stacks on
+                       mobile via md:flex-row; ensure equal, full-bleed
+                       rounded corners so the two images read as one block. */
+                #problems .flex.flex-col.md\:flex-row img {
+                    width: 100%;
+                }
+            }
+
+            /* Small tablets (641–1024px): a gentler middle ground. */
+            @media (min-width: 641px) and (max-width: 1024px) {
+                section[id] {
+                    padding-top: 72px;
+                    padding-bottom: 72px;
+                }
+                #contact {
+                    padding-top: 0;
+                    padding-bottom: 88px;
+                }
+                #hero > .max-w-340 {
+                    padding-top: 72px;
+                }
+                section[id] h2 {
+                    line-height: 1.15;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <section id="hero" class="bg-background">
+            <div class="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+                <div class="max-w-2xl mx-auto">
+                    <h1
+                        class="text-3xl sm:text-5xl font-bold tracking-tight text-foreground"
+                    >
+                        Привет!
+                        <img
+                            src="img/waving-hand.gif"
+                            alt="Махание рукой"
+                            draggable="false"
+                            class="inline-block w-[1em] h-[1em] align-[-0.15em] object-contain"
+                        />
+                    </h1>
+                    <h2
+                        class="mt-3 sm:mt-4 text-2xl sm:text-5xl font-bold tracking-tight text-foreground"
+                    >
+                        Давайте создадим ваш новый интернет-магазин.
+                    </h2>
+                    <p
+                        class="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed text-muted-foreground"
+                    >
+                        Предлагаем разработку современного интернет-магазина для
+                        продажи смартфонов, электроники и аксессуаров.
+                        Продуманный дизайн, удобный каталог и функциональность
+                        для развития вашего бизнеса.
+                    </p>
+                </div>
+
+                <div
+                    class="mt-10 relative max-w-5xl mx-auto rounded-2xl overflow-hidden"
+                >
+                    <img
+                        src="img/hero_cover.png"
+                        alt="Hero cover"
+                        class="block w-full h-auto max-h-[70vh] object-contain object-top select-none"
+                        draggable="false"
+                    />
+                </div>
+            </div>
+        </section>
+
+        <section id="tool" class="py-20 sm:py-28 bg-background">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <h2
+                        class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground"
+                    >
+                        Не просто лендинг, а полноценный инструмент
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+                        Это рабочая платформа с админ-панелью и встроенной CRM-системой.
+                        Внутри — инвентаризация, маркетинг, статистика и инструменты
+                        для развития цифрового бренда. Вы получаете не страничку
+                        «о компании», а операционный центр магазина.
+                    </p>
+                </div>
+
+                <div
+                    class="mt-12 relative max-w-5xl mx-auto rounded-3xl bg-gradient-to-b from-slate-100 via-slate-100/80 to-slate-200/70 p-4 sm:p-8 lg:p-10 border border-slate-200/90 overflow-hidden"
+                >
+                    <div
+                        class="bg-grid absolute inset-0 opacity-80 pointer-events-none"
+                    ></div>
+                    <div
+                        class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-3/4 rounded-full bg-accent/15 blur-3xl"
+                    ></div>
+
+                    <div
+                        class="relative rounded-2xl bg-white border border-slate-900/10 shadow-[0_24px_60px_-15px_rgba(11,18,32,0.22)] overflow-hidden"
+                    >
+                        <div
+                            class="flex items-center justify-between px-4 py-2.5 bg-slate-50/95 border-b border-slate-200/80"
+                        >
+                            <div class="flex items-center gap-1.5">
+                                <span
+                                    class="h-2.5 w-2.5 rounded-full bg-slate-300"
+                                ></span>
+                                <span
+                                    class="h-2.5 w-2.5 rounded-full bg-slate-300"
+                                ></span>
+                                <span
+                                    class="h-2.5 w-2.5 rounded-full bg-slate-300"
+                                ></span>
+                            </div>
+
+                            <div class="w-10"></div>
+                        </div>
+
+                        <div class="relative max-h-[540px] overflow-hidden">
+                            <img
+                                src="img/admin_panel.png"
+                                alt="Панель администратора"
+                                class="block w-full h-auto select-none"
+                                draggable="false"
+                            />
+                            <div
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/80 to-transparent"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div
+                            class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent-ink"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.8"
+                                stroke="currentColor"
+                                class="h-6 w-6"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"
+                                />
+                            </svg>
+                        </div>
+                        <h3 class="mt-5 text-lg font-semibold text-foreground">
+                            Инвентаризация
+                        </h3>
+                        <p
+                            class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                        >
+                            Каждому товару присваивается уникальный инвентарный
+                            номер (ID), по которому легко отследить его историю
+                            и движение. Актуальные остатки помогают менеджерам и
+                            клиентам видеть, что есть в наличии, а что уже
+                            продано.
+                        </p>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div
+                            class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent-ink"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                 stroke-width="1.8" stroke="currentColor" class="h-6 w-6">
+                              <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46" />
+                            </svg>
+                        </div>
+                        <h3 class="mt-5 text-lg font-semibold text-foreground">
+                            Маркетинг
+                        </h3>
+                        <p
+                            class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                        >
+                            Рассказывайте об акциях и новостях, размещайте
+                            промо-баннеры и специальные предложения прямо на
+                            сайте. Ваш контент всегда под рукой у клиентов, а не
+                            растворяется в ленте соцсетей.
+                        </p>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div
+                            class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent-ink"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.8"
+                                stroke="currentColor"
+                                class="h-6 w-6"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"
+                                />
+                            </svg>
+                        </div>
+                        <h3 class="mt-5 text-lg font-semibold text-foreground">
+                            Статистика
+                        </h3>
+                        <p
+                            class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                        >
+                            Просмотры, популярные модели, конверсия в обращение.
+                            Прозрачная картина: что смотрят, что спрашивают и
+                            что реально покупают.
+                        </p>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div
+                            class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent-ink"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.8"
+                                stroke="currentColor"
+                                class="h-6 w-6"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"
+                                />
+                            </svg>
+                        </div>
+                        <h3 class="mt-5 text-lg font-semibold text-foreground">
+                            Развитие бренда
+                        </h3>
+                        <p
+                            class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                        >
+                            Единый брендбук, документация для менеджеров,
+                            узнаваемый стиль во всех точках контакта. Магазин
+                            растёт как цифровой бренд, а не набор аккаунтов.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="for-client"
+            class="py-20 sm:py-28 bg-gray-50/60 border-y border-gray-100"
+        >
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <h2
+                        class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground"
+                    >
+                        Что получает ваш покупатель
+                    </h2>
+                    <p
+                        class="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed"
+                    >
+                        Удобный и привычный опыт современного маркетплейса,
+                        который убирает барьеры на пути к покупке.
+                    </p>
+                </div>
+
+                <div
+                    class="mt-12 relative max-w-5xl mx-auto rounded-2xl overflow-hidden"
+                >
+                    <img
+                        src="img/features.png"
+                        alt="Возможности для покупателя"
+                        class="block w-full h-auto select-none"
+                        draggable="false"
+                    />
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-accent text-white font-bold text-sm shadow-soft"
+                                >01</span
+                            >
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Умный поиск и фильтры
+                                </h3>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Подбор по бренду, цене, состоянию и памяти.
+                                    Нужная модель находится за секунды, без
+                                    бесконечного скролла ленты.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-accent text-white font-bold text-sm shadow-soft"
+                                >02</span
+                            >
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Промо-новости и блог на сайте
+                                </h3>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Закреплённые анонсы акций, обзоры и
+                                    поступления. Весь контент остаётся на вашей
+                                    площадке и не теряется в алгоритмах
+                                    соцсетей.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-accent text-white font-bold text-sm shadow-soft"
+                                >03</span
+                            >
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Честное состояние в карточке
+                                </h3>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Оценка корпуса и ёмкость аккумулятора видны
+                                    сразу. Покупатель принимает решение заранее,
+                                    без неприятных сюрпризов на кассе.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-accent text-white font-bold text-sm shadow-soft"
+                                >04</span
+                            >
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Избранное и быстрый заказ
+                                </h3>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Покупатель сохраняет понравившиеся модели и
+                                    просто показывает их номера продавцу в
+                                    магазине. Меньше шагов, выше конверсия.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border-2 border-accent/30 bg-accent/5 p-6 sm:p-7 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-accent text-white font-bold text-sm shadow-soft"
+                                >05</span
+                            >
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3
+                                        class="text-lg font-semibold text-foreground"
+                                    >
+                                        Уникальный ID у каждого устройства
+                                    </h3>
+                                    <span
+                                        class="inline-flex items-center rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
+                                        >стандарт e-commerce</span
+                                    >
+                                </div>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Больше никаких уточнений «а этот ещё в
+                                    наличии?». Продавец мгновенно находит
+                                    конкретный телефон по номеру и выносит его
+                                    клиенту.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border-2 border-accent/30 bg-accent/5 p-6 sm:p-7 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-accent text-white font-bold text-sm shadow-soft"
+                                >06</span
+                            >
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3
+                                        class="text-lg font-semibold text-foreground"
+                                    >
+                                        Готовый каталог моделей из коробки
+                                    </h3>
+                                    <span
+                                        class="inline-flex items-center rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
+                                        >базы уже готовы</span
+                                    >
+                                </div>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Менеджеру не нужно вручную забивать сотни
+                                    карточек: характеристики популярных моделей
+                                    уже загружены в систему.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="problems" class="py-20 sm:py-28 bg-background">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <h2
+                        class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground"
+                    >
+                        Что сейчас мешает расти
+                    </h2>
+                    <p
+                        class="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed"
+                    >
+                        Ключевые узкие места по итогам диагностики. Каждую из
+                        этих задач мы закрываем в рамках предложения.
+                    </p>
+                </div>
+
+                <div
+                    class="mt-12 relative max-w-5xl mx-auto rounded-2xl overflow-hidden"
+                >
+                    <div class="flex flex-col md:flex-row">
+                        <img
+                            src="img/brands.png"
+                            alt="Бренды"
+                            class="block w-full md:w-1/2 h-auto select-none"
+                            draggable="false"
+                        />
+                        <img
+                            src="img/contacts.png"
+                            alt="Контакты"
+                            class="block w-full md:w-1/2 h-auto select-none"
+                            draggable="false"
+                        />
+                    </div>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="h-5 w-5"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+                                    />
+                                </svg>
+                            </span>
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Разнобой в брендинге
+                                </h3>
+                                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">
+                                    В соцсетях, промо и боте используются разные логотипы и палитры.
+                                    Для магазина премиум-техники такой визуальный шум снижает доверие
+                                    ещё до знакомства с ассортиментом.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="h-5 w-5"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"
+                                    />
+                                </svg>
+                            </span>
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Нет сайта и единого хаба
+                                </h3>
+                                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">
+                                    Площадки разрозненны: в геосервисах указаны только Telegram и ВК,
+                                    а ссылка на действующий Instagram нашлась случайно внутри бота.
+                                    У бизнеса нет единой точки входа и витрины.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="h-5 w-5"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"
+                                    />
+                                </svg>
+                            </span>
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Нет базы ответов (FAQ)
+                                </h3>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Важная информация тонет в ленте
+                                    Telegram-канала. Клиенты не могут сами
+                                    быстро найти условия покупки или доставки и
+                                    вынуждены по каждому вопросу писать
+                                    менеджеру.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="2"
+                                    stroke="currentColor"
+                                    class="h-5 w-5"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                            </span>
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Потеря заявок вне рабочих часов
+                                </h3>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Без сайта с формой заявки клиент не может
+                                    оставить запрос ночью или в выходной. Пока
+                                    менеджер не ответит в личке, покупатель
+                                    успевает уйти к конкурентам.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-10 rounded-2xl bg-amber-50/60 border border-amber-200/60 p-6 sm:p-8"
+                >
+                    <p
+                        class="text-base sm:text-lg text-foreground leading-relaxed"
+                    >
+                        Сайт соберёт все аккаунты и площадки в одном месте.
+                        Кстати, видел у вас
+                        <a href="https://www.avito.ru/brands/i19118264/all?sellerId=5d91444bd33800f630308734acf8eddf"
+                           class="font-semibold text-amber-700 underline decoration-amber-400 underline-offset-2 hover:text-amber-800 transition-colors">Авито</a>
+                        это ваш профиль? Просто на него нигде нет ссылок. Вы
+                        активно развиваете бизнес, и покупателю может быть
+                        удобно заказать через Авито. А тот, кто нашёл вас в
+                        соцсетях, может о нём просто не знать. Сайт покажет его
+                        в разделах «О нас» или «Контакты» и заодно
+                        продемонстрирует масштаб.
+                    </p>
+
+                    <p
+                        class="mt-4 text-base sm:text-lg text-foreground leading-relaxed"
+                    >
+                        Официальные ссылки на сайте также защищают от
+                        мошенников. Если кто-то зарегистрирует Telegram-канал
+                        или Instagram под вашим именем, покупатель проверит
+                        официальные аккаунты в «Контактах» и убедится, что это
+                        действительно вы.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="tech"
+            class="py-20 sm:py-28 bg-gray-50/60 border-y border-gray-100"
+        >
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <h2
+                        class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground"
+                    >
+                        Технологическая основа
+                    </h2>
+                    <p
+                        class="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed"
+                    >
+                        Выбираем инструменты под задачи бизнеса, а не ради
+                        модных экспериментов. Код легко поддерживать и развивать
+                        по мере роста проекта.
+                    </p>
+                </div>
+
+                <div
+                    class="mt-12 relative max-w-5xl mx-auto rounded-2xl overflow-hidden bg-white flex items-center justify-center"
+                >
+                    <img
+                        src="img/tech.png"
+                        alt="Техническая основа"
+                        class="block h-80 w-auto max-w-full object-contain select-none"
+                        draggable="false"
+                    />
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gray-900 text-white"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="h-5 w-5"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28z"
+                                    />
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 class="text-lg font-semibold text-foreground">
+                                Основа на Laravel
+                            </h3>
+                        </div>
+                        <p
+                            class="mt-3 text-sm text-muted-foreground leading-relaxed"
+                        >
+                            Надёжная база с готовыми инструментами под каталог,
+                            CRM и админку. Код легко поддерживать, а нужных
+                            специалистов просто найти. При необходимости добавим
+                            живой интерфейс на Livewire без перезагрузок
+                            страниц.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700"
+                                >Laravel</span
+                            >
+                            <span
+                                class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700"
+                                >Livewire</span
+                            >
+                            <span
+                                class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700"
+                                >Admin Panel</span
+                            >
+                            <span
+                                class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700"
+                                >CRM</span
+                            >
+                        </div>
+                    </div>
+
+                    <div
+                        class="relative overflow-hidden rounded-2xl p-[1.5px] bg-gradient-to-br from-accent to-accent-teal"
+                    >
+                        <div class="rounded-2xl bg-white p-6 sm:p-7 h-full">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-accent text-white shadow-soft"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.5"
+                                        stroke="currentColor"
+                                        class="h-5 w-5"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"
+                                        />
+                                    </svg>
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <h3
+                                        class="text-lg font-semibold text-foreground"
+                                    >
+                                        AI Менеджер
+                                    </h3>
+                                    <span
+                                        class="inline-flex items-center rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
+                                        >ключевое</span
+                                    >
+                                </div>
+                            </div>
+                            <p
+                                class="mt-3 text-sm text-muted-foreground leading-relaxed"
+                            >
+                                AI-менеджер помогает покупателям определиться с
+                                выбором и опирается на точные характеристики из
+                                каталога. Вместе они работают сильнее, чем
+                                каталог или чат по отдельности.
+                            </p>
+                            <p
+                                class="mt-3 text-sm font-medium text-foreground leading-relaxed"
+                            >
+                                Каталог даёт данные, AI помогает продавать.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="card-hover rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 lg:col-span-2 shadow-soft hover:shadow-soft-lg"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span
+                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    class="h-6 w-6"
+                                >
+                                    <path
+                                        d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.464.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.662 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                                    />
+                                </svg>
+                            </span>
+                            <div>
+                                <h3
+                                    class="text-lg font-semibold text-foreground"
+                                >
+                                    Единый контур с Telegram-ботом через API
+                                </h3>
+                                <p
+                                    class="mt-2 text-sm text-muted-foreground leading-relaxed"
+                                >
+                                    Каталог сайта и бот могут работать как
+                                    единое целое через API, без ручного
+                                    дублирования данных. Можем довести текущего
+                                    бота до запуска в рамках основного проекта
+                                    или следующим этапом.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="py-20 sm:py-28 bg-background">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Заголовок секции -->
+                <div class="max-w-3xl">
+                    <h2
+                        class="text-3xl sm:text-4xl font-bold tracking-tight text-foreground"
+                    >
+                        Сколько стоит система
+                    </h2>
+                    <p
+                        class="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed"
+                    >
+                        Итоговая сумма зависит от задач и списка функций. После
+                        созвона и брифа называем точную цену и закрепляем её в
+                        договоре.
+                    </p>
+                    <div
+                        class="mt-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-4 py-2 text-xs sm:text-sm font-medium text-emerald-950"
+                    >
+                        <span
+                            class="h-2 w-2 rounded-full bg-emerald-500 shrink-0"
+                        ></span>
+                        <span
+                            >Фиксируем цену до 30 декабря при прохождении брифа
+                            и подписании договора</span
+                        >
+                    </div>
+                </div>
+
+                <!-- Сетка тарифов -->
+                <div
+                    class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
+                >
+                    <!-- Тариф 1: Запуск -->
+                    <div
+                        class="card-hover flex flex-col rounded-3xl border border-gray-200/80 bg-white p-6 sm:p-8 shadow-soft transition-all duration-300 hover:shadow-soft-lg"
+                    >
+                        <div>
+                            <div
+                                class="flex items-center justify-between gap-2 min-h-[28px]"
+                            >
+                                <h3
+                                    class="text-xl font-semibold tracking-tight text-foreground"
+                                >
+                                    Запуск
+                                </h3>
+                            </div>
+                            <p class="mt-1.5 text-sm text-muted-foreground">
+                                Магазин с каталогом и админкой
+                            </p>
+
+                            <div class="mt-6 flex items-baseline gap-1.5">
+                                <span
+                                    class="text-sm font-medium text-muted-foreground"
+                                    >от</span
+                                >
+                                <span
+                                    class="text-4xl font-bold tracking-tight text-foreground"
+                                    >120</span
+                                >
+                                <span
+                                    class="text-sm font-medium text-muted-foreground"
+                                    >тыс. ₽</span
+                                >
+                            </div>
+                            <p class="mt-1 text-xs text-muted-foreground">
+                                точную сумму назовём после брифа
+                            </p>
+
+                            <div
+                                class="mt-5 rounded-2xl bg-gray-50 px-3.5 py-2.5 text-xs text-muted-foreground leading-relaxed"
+                            >
+                                Быстрый старт продаж и приёма заявок. Нужные
+                                модули можно докупить позже.
+                            </div>
+                        </div>
+
+                        <ul
+                            class="mt-6 space-y-3 text-sm text-muted-foreground"
+                        >
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span>Каталог с поиском и фильтрами</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span>Карточки товаров с ID и состоянием</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span>Админка для товаров, остатков и цен</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span>Промо-баннеры, новости, блог и FAQ</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span
+                                    >База популярных моделей с их
+                                    характеристиками</span
+                                >
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span
+                                    >Адаптив, базовая SEO-структура и 30 дней
+                                    поддержки</span
+                                >
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto pt-8">
+                            <a
+                                href="#contact"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-50/80 px-5 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:bg-gray-100 hover:border-gray-300"
+                            >
+                                Выбрать «Запуск»
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Тариф 2: Рост (Акцентный) -->
+                    <div
+                        class="relative flex flex-col rounded-3xl p-[1.5px] bg-gradient-to-br from-accent to-accent-teal shadow-soft-lg"
+                    >
+                        <div
+                            class="flex h-full flex-col rounded-[calc(1.5rem-1.5px)] bg-white p-6 sm:p-8"
+                        >
+                            <div>
+                                <div
+                                    class="flex items-center justify-between gap-2 min-h-[28px]"
+                                >
+                                    <h3
+                                        class="text-xl font-semibold tracking-tight text-foreground"
+                                    >
+                                        Рост
+                                    </h3>
+                                    <span
+                                        class="inline-flex items-center rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent-ink"
+                                    >
+                                        чаще берут
+                                    </span>
+                                </div>
+                                <p class="mt-1.5 text-sm text-muted-foreground">
+                                    Сайт плюс учёт заявок и CRM
+                                </p>
+
+                                <div class="mt-6 flex items-baseline gap-1.5">
+                                    <span
+                                        class="text-sm font-medium text-muted-foreground"
+                                        >от</span
+                                    >
+                                    <span
+                                        class="text-4xl font-bold tracking-tight text-gradient"
+                                        >180</span
+                                    >
+                                    <span
+                                        class="text-sm font-medium text-muted-foreground"
+                                        >тыс. ₽</span
+                                    >
+                                </div>
+                                <p class="mt-1 text-xs text-muted-foreground">
+                                    точную сумму назовём после брифа
+                                </p>
+
+                                <div class="mt-5 rounded-2xl bg-emerald-50/80 px-3.5 py-2.5 text-xs font-medium text-emerald-800 leading-relaxed">
+                                    Заявки не теряются в переписках, а каталог приносит клиентов
+                                    даже в паузах между рекламными кампаниями.
+                                </div>
+                            </div>
+
+                            <ul
+                                class="mt-6 space-y-3 text-sm text-muted-foreground"
+                            >
+                                <li class="flex gap-2.5">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5 shrink-0 text-accent-ink"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
+                                    </svg>
+                                    <span class="font-medium text-foreground"
+                                        >Всё из тарифа «Запуск»</span
+                                    >
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5 shrink-0 text-accent-ink"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
+                                    </svg>
+                                    <span
+                                        >CRM: клиенты, заявки и статусы
+                                        сделок</span
+                                    >
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5 shrink-0 text-accent-ink"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
+                                    </svg>
+                                    <span
+                                        >Статистика просмотров, конверсий и
+                                        моделей</span
+                                    >
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5 shrink-0 text-accent-ink"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
+                                    </svg>
+                                    <span
+                                        >Избранное и быстрый заказ по
+                                        артикулу</span
+                                    >
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5 shrink-0 text-accent-ink"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
+                                    </svg>
+                                    <span
+                                        >Гайд по стилю: шрифты, цвета и подача
+                                        текстов</span
+                                    >
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5 shrink-0 text-accent-ink"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
+                                    </svg>
+                                    <span
+                                        >Шаблоны постов и сторис для
+                                        соцсетей</span
+                                    >
+                                </li>
+                            </ul>
+
+                            <div class="mt-auto pt-8">
+                                <a
+                                    href="#contact"
+                                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-accent px-5 py-3 text-sm font-semibold text-white shadow-soft transition-all duration-300 ease-out hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0"
+                                >
+                                    Обсудить проект
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="2"
+                                        stroke="currentColor"
+                                        class="h-4 w-4 shrink-0"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                                        />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Тариф 3: Максимум -->
+                    <div
+                        class="card-hover flex flex-col rounded-3xl border border-gray-200/80 bg-white p-6 sm:p-8 shadow-soft transition-all duration-300 hover:shadow-soft-lg"
+                    >
+                        <div>
+                            <div
+                                class="flex items-center justify-between gap-2 min-h-[28px]"
+                            >
+                                <h3
+                                    class="text-xl font-semibold tracking-tight text-foreground"
+                                >
+                                    Максимум
+                                </h3>
+                                <span
+                                    class="inline-flex items-center rounded-full bg-accent-teal/10 px-2.5 py-0.5 text-xs font-medium text-accent-teal"
+                                >
+                                    автоматизация
+                                </span>
+                            </div>
+                            <p class="mt-1.5 text-sm text-muted-foreground">
+                                AI-менеджер, Telegram-бот и эквайринг
+                            </p>
+
+                            <div class="mt-6 flex items-baseline gap-1.5">
+                                <span
+                                    class="text-sm font-medium text-muted-foreground"
+                                    >от</span
+                                >
+                                <span
+                                    class="text-4xl font-bold tracking-tight text-foreground"
+                                    >250</span
+                                >
+                                <span
+                                    class="text-sm font-medium text-muted-foreground"
+                                    >тыс. ₽</span
+                                >
+                            </div>
+                            <p class="mt-1 text-xs text-muted-foreground">
+                                точную сумму назовём после брифа
+                            </p>
+
+                            <div
+                                class="mt-5 rounded-2xl bg-accent-teal/10 px-3.5 py-2.5 text-xs font-medium text-accent-deep leading-relaxed"
+                            >
+                                Снимает рутину: AI помогает с выбором модели,
+                                бот ведёт заявки, а оплата проходит сразу на
+                                сайте.
+                            </div>
+                        </div>
+
+                        <ul
+                            class="mt-6 space-y-3 text-sm text-muted-foreground"
+                        >
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span class="font-medium text-foreground"
+                                    >Всё из тарифа «Рост»</span
+                                >
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span
+                                    >AI-менеджер: подбирает модель под задачу и
+                                    отвечает на вопросы по каталогу</span
+                                >
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span
+                                    >Telegram-бот: анкета выкупа, статусы
+                                    ремонта, заказы и уведомления</span
+                                >
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span
+                                    >Интернет-эквайринг ЮKassa: карты, СБП и
+                                    онлайн-чеки по 54-ФЗ</span
+                                >
+                            </li>
+                            <li class="flex gap-2.5">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.8"
+                                    stroke="currentColor"
+                                    class="h-5 w-5 shrink-0 text-accent-ink"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    />
+                                </svg>
+                                <span>3 месяца технической поддержки</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-auto pt-8">
+                            <a
+                                href="#contact"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-50/80 px-5 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:bg-gray-100 hover:border-gray-300"
+                            >
+                                Выбрать «Максимум»
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Единый блок условий работы (вместо 3 разрозненных карточек и нижней плашки) -->
+                <div
+                    class="mt-8 rounded-3xl border border-gray-200/80 bg-white shadow-soft overflow-hidden"
+                >
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-100"
+                    >
+                        <div class="p-6 sm:p-7">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
+                                        />
+                                    </svg>
+                                </div>
+                                <h4
+                                    class="text-sm font-semibold text-foreground"
+                                >
+                                    Оплата по этапам
+                                </h4>
+                            </div>
+                            <p
+                                class="mt-3 text-sm text-muted-foreground leading-relaxed"
+                            >
+                                Часть на старте, остаток после показа и сдачи
+                                этапов. Платите за готовую работу, а не авансом
+                                за всё сразу.
+                            </p>
+                        </div>
+
+                        <div class="p-6 sm:p-7">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent-ink"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
+                                    </svg>
+                                </div>
+                                <h4
+                                    class="text-sm font-semibold text-foreground"
+                                >
+                                    Сроки от 4 до 8 недель
+                                </h4>
+                            </div>
+                            <p
+                                class="mt-3 text-sm text-muted-foreground leading-relaxed"
+                            >
+                                «Запуск» собираем примерно за месяц. «Максимум»
+                                занимает больше времени — идём по согласованному
+                                графику.
+                            </p>
+                        </div>
+
+                        <div class="p-6 sm:p-7">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-teal/10 text-accent-teal"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke-width="1.8"
+                                        stroke="currentColor"
+                                        class="h-5 w-5"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
+                                        />
+                                    </svg>
+                                </div>
+                                <h4
+                                    class="text-sm font-semibold text-foreground"
+                                >
+                                    Цена в договоре
+                                </h4>
+                            </div>
+                            <p
+                                class="mt-3 text-sm text-muted-foreground leading-relaxed"
+                            >
+                                Согласованная стоимость не меняется из-за
+                                мелочей, которые не всплыли на первом разговоре.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Аккуратный футер внутри общего контейнера -->
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-gray-100 bg-gray-50/70 px-6 py-4 sm:px-7"
+                    >
+                        <p
+                            class="text-xs sm:text-sm text-muted-foreground leading-relaxed"
+                        >
+                            Берём в работу не больше
+                            <span class="font-semibold text-foreground"
+                                >2 проектов в месяц</span
+                            >, чтобы собрать<br />
+                            каждый без спешки.
+                        </p>
+                        <span
+                            class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 shrink-0"
+                        >
+                            <span
+                                class="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                            ></span>
+                            Осталось 1 место
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="pb-20 sm:pb-28 bg-background">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="apple-lava-card rounded-3xl px-6 sm:px-12 py-12 sm:py-16 text-center text-white shadow-soft-lg"
+                >
+                    <canvas id="lava-canvas" aria-hidden="true"></canvas>
+                    <div class="apple-lava-scrim" aria-hidden="true"></div>
+                    <div class="relative z-10">
+                        <h2
+                            class="text-2xl sm:text-4xl font-bold tracking-tight text-white"
+                        >
+                            Давайте обсудим ваш проект
+                        </h2>
+                        <p
+                            class="mx-auto mt-4 max-w-xl text-base sm:text-lg text-white/90 leading-relaxed"
+                        >
+                            Короткое обсуждение поможет подобрать подходящее
+                            решение под ваши задачи, сориентировать по бюджету и
+                            наметить шаги запуска. Вы получите понятный план и
+                            расчёт, а дальше спокойно примете решение.
+                        </p>
+                        <div
+                            class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3"
+                        >
+                            <a
+                                href="https://t.me/tsukimiatkinsii"
+                                class="inline-flex items-center gap-2 rounded-xl bg-[#38E8A8] px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-[#38E8A8]/25 transition-all duration-300 ease-out hover:bg-[#5ef2bc] hover:-translate-y-0.5 active:translate-y-0"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    class="h-4 w-4"
+                                >
+                                    <path
+                                        d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.464.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.662 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                                    />
+                                </svg>
+                                Обсудить в Telegram
+                            </a>
+                            <a
+                                href="mailto:nettoniiro@gmail.com"
+                                class="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out hover:bg-white/20 hover:-translate-y-0.5 active:translate-y-0"
+                            >
+                                Написать на почту
+                            </a>
+                        </div>
+                        <p class="mt-6 text-xs text-white/75">
+                            На связи в рабочее время — обычно отвечаем в течение
+                            часа. Первичная оценка и расчёт бесплатны.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            (() => {
+                const canvas = document.getElementById("lava-canvas");
+                if (!canvas) return;
+                const gl = canvas.getContext("webgl", {
+                    alpha: true,
+                    antialias: false,
+                });
+                if (!gl) return;
+
+                const vs = `
+            attribute vec2 p;
+            void main() { gl_Position = vec4(p, 0.0, 1.0); }
+          `;
+
+                const fs = `
+            precision mediump float;
+            uniform vec2 r;
+            uniform float t;
+
+            float smin(float a, float b, float k) {
+              float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+              return mix(b, a, h) - k * h * (1.0 - h);
+            }
+
+            void main() {
+              vec2 uv = (gl_FragCoord.xy - 0.5 * r) / min(r.x, r.y);
+              float time = t * 0.45;
+
+              vec2 p1 = vec2(sin(time * 0.8) * 0.65, cos(time * 0.6) * 0.32);
+              vec2 p2 = vec2(cos(time * 0.5 + 1.5) * 0.75, sin(time * 0.7 + 0.5) * 0.35);
+              vec2 p3 = vec2(sin(time * 0.4 + 3.1) * 0.55, sin(time * 0.5 + 2.0) * 0.38);
+              vec2 p4 = vec2(cos(time * 0.65 + 4.2) * 0.80, cos(time * 0.45 + 1.1) * 0.28);
+              vec2 p5 = vec2(sin(time * 0.55 + 2.4) * 0.40, cos(time * 0.8 + 3.5) * 0.30);
+              vec2 p6 = vec2(sin(time * 0.3) * 0.3, -0.58 + sin(time * 0.7) * 0.06);
+
+              float d1 = length(uv - p1) - 0.24;
+              float d2 = length(uv - p2) - 0.28;
+              float d3 = length(uv - p3) - 0.21;
+              float d4 = length(uv - p4) - 0.26;
+              float d5 = length(uv - p5) - 0.19;
+              float d6 = length(vec2((uv.x - p6.x) * 0.42, uv.y - p6.y)) - 0.25;
+
+              float d = smin(d1, d2, 0.28);
+              d = smin(d, d3, 0.26);
+              d = smin(d, d4, 0.28);
+              d = smin(d, d5, 0.24);
+              d = smin(d, d6, 0.32);
+
+              vec3 colEmerald = vec3(0.22, 0.91, 0.66);
+              vec3 colTeal    = vec3(0.05, 0.41, 0.53);
+              vec3 colHighlight = vec3(0.68, 1.0, 0.88);
+
+              float glow = exp(-max(d, 0.0) * 5.5) * 0.55;
+              float body = smoothstep(0.02, -0.04, d);
+              float innerDepth = smoothstep(-0.02, -0.22, d);
+              float rim = smoothstep(-0.08, -0.01, d) * body;
+
+              vec3 color = mix(colTeal, colEmerald, innerDepth * 0.85 + 0.15);
+              color = mix(color, colHighlight, rim * 0.45);
+
+              float alpha = clamp(body * 0.88 + glow, 0.0, 1.0);
+              gl_FragColor = vec4(color * alpha, alpha);
+            }
+          `;
+
+                const compile = (type, src) => {
+                    const s = gl.createShader(type);
+                    gl.shaderSource(s, src);
+                    gl.compileShader(s);
+                    return s;
+                };
+
+                const prog = gl.createProgram();
+                gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+                gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+                gl.linkProgram(prog);
+                gl.useProgram(prog);
+
+                const buf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+                gl.bufferData(
+                    gl.ARRAY_BUFFER,
+                    new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+                    gl.STATIC_DRAW,
+                );
+
+                const locP = gl.getAttribLocation(prog, "p");
+                gl.enableVertexAttribArray(locP);
+                gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
+
+                const locR = gl.getUniformLocation(prog, "r");
+                const locT = gl.getUniformLocation(prog, "t");
+
+                let isVisible = true;
+                const resize = () => {
+                    const dpr =
+                        Math.min(window.devicePixelRatio || 1, 1.5) * 0.75;
+                    canvas.width = canvas.clientWidth * dpr;
+                    canvas.height = canvas.clientHeight * dpr;
+                    gl.viewport(0, 0, canvas.width, canvas.height);
+                };
+
+                window.addEventListener("resize", resize, { passive: true });
+                resize();
+
+                const observer = new IntersectionObserver(
+                    ([entry]) => {
+                        isVisible = entry.isIntersecting;
+                    },
+                    { threshold: 0.05 },
+                );
+                observer.observe(canvas);
+
+                const reduceMotion = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)",
+                ).matches;
+                const start = performance.now();
+
+                const render = (now) => {
+                    if (isVisible) {
+                        const elapsed = reduceMotion
+                            ? 12.0
+                            : (now - start) * 0.001;
+                        gl.uniform2f(locR, canvas.width, canvas.height);
+                        gl.uniform1f(locT, elapsed);
+                        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                    }
+                    if (!reduceMotion) requestAnimationFrame(render);
+                };
+
+                requestAnimationFrame(render);
+            })();
+        </script>
+    </body>
+</html>
